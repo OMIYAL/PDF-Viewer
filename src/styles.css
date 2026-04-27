@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+/* Import Syncfusion theme */
+@import '@syncfusion/ej2-base/styles/bootstrap5.css';
+
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}

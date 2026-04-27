@@ -1,0 +1,273 @@
+:host {
+  display: block;
+  background: #f4f6f8;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Top Upload Section */
+.top-section {
+  background: #fff;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.title {
+  text-align: center;
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 24px;
+}
+
+.upload-box {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+input[type="file"] {
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 2px solid #007bff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+input[type="file"]:hover {
+  background: #f0f7ff;
+}
+
+input[type="file"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-color: #ccc;
+}
+
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 4px solid #c33;
+  margin-top: 10px;
+}
+
+.loading-message {
+  background: #e7f3ff;
+  color: #0066cc;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 4px solid #0066cc;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Main Viewer Section with Sidebar */
+.viewer-section {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* Fixed Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 180px;
+  width: 280px;
+  height: calc(100vh - 180px);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+  z-index: 50;
+}
+
+.sidebar-title {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  padding-bottom: 12px;
+}
+
+.control-group {
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.group-title {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn {
+  background: white;
+  color: #333;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f0f0f0;
+  transform: translateX(2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateX(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-control {
+  width: 100%;
+  text-align: left;
+}
+
+.btn-sm {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.btn-marking {
+  width: 100%;
+  background: #ff6b6b;
+  color: white;
+  font-weight: 600;
+}
+
+.btn-marking:hover:not(:disabled) {
+  background: #ee5a52;
+}
+
+.btn-marking.active {
+  background: #51cf66;
+  box-shadow: 0 0 12px rgba(81, 207, 102, 0.4);
+}
+
+.zoom-value,
+.page-value {
+  display: block;
+  text-align: center;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Main Viewer Container */
+.viewer-container {
+  flex: 1;
+  margin-left: 280px;
+  background: #f5f5f5;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Syncfusion PDF Viewer Styles */
+::ng-deep .e-pdfviewer {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+::ng-deep .e-pdfviewer-container {
+  height: 100% !important;
+}
+
+::ng-deep .e-pdfviewer-main {
+  height: 100% !important;
+}
+
+::ng-deep .e-pdfviewer .e-pdfviewer-horizontal-scrollbar {
+  background-color: #f0f0f0;
+}
+
+::ng-deep .e-pdfviewer .e-pdfviewer-vertical-scrollbar {
+  background-color: #f0f0f0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 240px;
+    top: 160px;
+    height: calc(100vh - 160px);
+  }
+  
+  .viewer-container {
+    margin-left: 240px;
+  }
+  
+  .btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 140px;
+    height: calc(100vh - 140px);
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+  
+  .sidebar.active {
+    left: 0;
+  }
+  
+  .viewer-container {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  .top-section {
+    padding: 15px;
+  }
+  
+  .title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+}
