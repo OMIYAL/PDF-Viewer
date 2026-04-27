@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>PDF Viewer App</title>
+
+  <!-- Syncfusion styles from CDN -->
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-base/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-pdfviewer/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-buttons/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-popups/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-navigations/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-dropdowns/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-lists/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-inputs/styles/material.css" rel="stylesheet">
+  <link href="https://cdn.syncfusion.com/ej2/32.2.3/ej2-splitbuttons/styles/material.css" rel="stylesheet">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="styles.css"/>
+
+  <!-- Syncfusion JS from CDN — loads everything including WASM -->
+  <script src="https://cdn.syncfusion.com/ej2/32.2.3/dist/ej2.min.js" type="text/javascript"></script>
+  <script src="https://cdn.syncfusion.com/ej2/syncfusion-helper.js" type="text/javascript"></script>
+</head>
+<body>
+
+  <!-- Upload Section -->
+  <div class="top-section">
+    <h1 class="title">📄 PDF Viewer App</h1>
+    <div class="upload-box">
+      <input type="file" id="fileInput" accept="application/pdf" />
+    </div>
+    <div id="errorMessage" class="error-message" style="display:none;"></div>
+    <div id="loadingMessage" class="loading-message" style="display:none;">⏳ Loading PDF...</div>
+  </div>
+
+  <!-- PDF Viewer -->
+  <div id="container">
+    <div id="PdfViewer" style="height:calc(100vh - 120px); width:100%;"></div>
+  </div>
+
+  <!-- Your JS -->
+  <script src="app.js"></script>
+
+</body>
+</html>
